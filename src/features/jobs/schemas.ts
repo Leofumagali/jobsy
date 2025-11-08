@@ -8,7 +8,7 @@ export const JobCreateSchema = z.object({
   title: z.string().min(5).max(80),
   company: z.string().min(2).max(60),
   location: z.string().min(2).max(60),
-  remote: WorkModeEnum,
+  workMode: WorkModeEnum,
   type: JobTypeEnum,
   salaryMin: z.number().int().positive().optional(),
   salaryMax: z.number().int().positive().optional(),
