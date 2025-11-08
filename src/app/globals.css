@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --font-roboto: var(--font-roboto);
+}
+
+body {
+  font-family: var(--font-roboto);
+}
