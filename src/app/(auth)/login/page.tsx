@@ -1,138 +1,80 @@
-'use client';
+import Link from 'next/link';
+import { LoginForm } from './LoginForm';
+import { HiArrowLeft } from 'react-icons/hi';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+export const metadata = { title: 'Sign in — Jobsy' };
 
-// schema de login (pode vir do seu schemas centralizados)
-const LoginSchema = z.object({
-  email: z.string().email('Invalid email'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-});
-type LoginFormData = z.infer<typeof LoginSchema>;
-
-export function ClientLoginForm() {
-  const router = useRouter();
-  const [show, setShow] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginFormData>({
-    resolver: zodResolver(LoginSchema),
-    defaultValues: { email: '', password: '' },
-  });
-
-  async function onSubmit(data: LoginFormData) {
-    setServerError(null);
-    setLoading(true);
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
-        throw new Error(payload?.error ?? 'LoginFailed');
-      }
-
-      router.replace('/');
-      router.refresh();
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : 'LoginFailed');
-    } finally {
-      setLoading(false);
-    }
-  }
-
+const LoginPage = () => {
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-md">
-      <h2 className="mb-2 text-2xl font-semibold tracking-tight">Sign in</h2>
-      <p className="mb-8 text-sm text-neutral-600">
-        New here?{' '}
-        <a href="/register" className="font-medium text-blue-700 hover:underline">
-          Create an account
-        </a>
-      </p>
-
-      <div className="space-y-6">
-        {/* Email */}
-        <div>
-          <label htmlFor="email" className="mb-2 block text-sm font-medium">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            {...register('email')}
-            className={`peer w-full rounded-2xl border ${
-              errors.email ? 'border-red-400' : 'border-neutral-200'
-            } bg-white px-4 py-3 outline-none transition focus:border-blue-600`}
-            placeholder="you@example.com"
-          />
-          {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
-        </div>
-
-        {/* Password */}
-        <div>
-          <label htmlFor="password" className="mb-2 block text-sm font-medium">
-            Password
-          </label>
-          <div className="relative">
-            <input
-              id="password"
-              type={show ? 'text' : 'password'}
-              autoComplete="current-password"
-              {...register('password')}
-              className={`peer w-full rounded-2xl border ${
-                errors.password ? 'border-red-400' : 'border-neutral-200'
-              } bg-white px-4 py-3 pr-12 outline-none transition focus:border-blue-600`}
-              placeholder="••••••••"
-            />
-            <button
-              type="button"
-              onClick={() => setShow((s) => !s)}
-              className="absolute inset-y-0 right-2 my-1 inline-flex items-center rounded-xl px-3 text-sm text-neutral-600 hover:bg-neutral-100"
-            >
-              {show ? 'Hide' : 'Show'}
-            </button>
+    <main className="flex min-h-svh flex-col bg-neutral-50">
+      <div className="flex-1 mx-auto max-w-6xl px-4 py-12 lg:py-30">
+        <header className="mb-10 flex items-center justify-between">
+          <div className="relative flex items-center gap-2">
+            <div className="h-9 w-9 rounded-xl bg-blue-600" />
+            <p className="absolute text-white left-[11px] text-2xl">J</p>
+            <span className="text-xl font-semibold tracking-tight">Jobsy</span>
           </div>
-          {errors.password && (
-            <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
-          )}
-        </div>
-
-        {/* Server error */}
-        {serverError && (
-          <div
-            role="alert"
-            className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          <Link
+            href="/"
+            className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-sm font-medium shadow-sm hover:shadow"
           >
-            {serverError === 'InvalidCredentials' ? 'Invalid email or password.' : serverError}
-          </div>
-        )}
+            <HiArrowLeft className="h-4 w-4" />
+            <span>Back</span>
+          </Link>
+        </header>
 
-        {/* Submit */}
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex w-full items-center justify-center rounded-2xl bg-blue-600 px-4 py-3 text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
-        >
-          {loading ? 'Signing in…' : 'Sign in'}
-        </button>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <section className="rounded-3xl hidden bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-black/5 lg:block">
+            <p className="mb-2 text-sm font-medium tracking-wide text-blue-700">WELCOME</p>
+            <h1 className="mb-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Build your career portfolio, easily
+            </h1>
+            <p className="mb-8 max-w-prose text-neutral-600">
+              Sign in to post jobs (companies) or explore open positions (candidates).
+            </p>
 
-        <p className="text-center text-xs text-neutral-500">
-          By continuing you agree to our Terms and Privacy Policy.
-        </p>
+            <ol className="space-y-5">
+              {[
+                ['Sign in', 'Use your email and password. No distractions.'],
+                ['Browse jobs', 'Filter by location, work mode, and type.'],
+                ['Apply', 'Open the job details and follow instructions.'],
+              ].map(([title, desc], i) => (
+                <li key={i} className="flex gap-4">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-semibold">{title}</h3>
+                    <p className="text-neutral-600">{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 grid grid-cols-3 gap-6 text-center">
+              {[
+                ['+100', 'Companies'],
+                ['9.5%', 'Avg. response'],
+                ['225K', 'Visits'],
+              ].map(([num, label]) => (
+                <div key={label} className="rounded-2xl bg-neutral-50 p-4">
+                  <p className="text-2xl font-semibold">{num}</p>
+                  <p className="text-xs text-neutral-600">{label}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-black/5">
+            <LoginForm />
+          </section>
+        </div>
       </div>
-    </form>
+      <footer className="mt-auto mb-8 text-center text-sm text-neutral-500">
+        © 2025 Jobsy — All rights reserved.
+      </footer>
+    </main>
   );
-}
+};
+
+export default LoginPage;

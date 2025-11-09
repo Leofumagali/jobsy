@@ -9,7 +9,7 @@ export async function POST() {
 
     (await cookies()).set(cookieName, '', {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: false,
       sameSite: 'lax',
       maxAge: 0,
       path: '/',

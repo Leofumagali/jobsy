@@ -16,6 +16,9 @@ export const UserCreateSchema = z.object({
   password: z.string().min(6).max(20),
 });
 
+export const MeSchema = UserSchema.nullable();
+
+export type Me = z.infer<typeof MeSchema>;
 export type Role = z.infer<typeof RoleEnum>;
 export type User = z.infer<typeof UserSchema>;
 export type CreateUser = z.infer<typeof UserCreateSchema>;
