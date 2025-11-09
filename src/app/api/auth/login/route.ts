@@ -25,7 +25,7 @@ export async function POST(req: Request) {
 
     (await cookies()).set('app_session', sessionCookie, {
       httpOnly: true,
-      secure: true,
+      secure: false,
       sameSite: 'lax',
       maxAge: Math.floor(expiresIn / 1000),
       path: '/',
