@@ -77,7 +77,7 @@ export const Header: React.FC<{ user: Me }> = ({ user }) => {
                   onClick={onLogout}
                   className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 cursor-pointer"
                 >
-                  <HiArrowRightOnRectangle className="ml-[1px] h-4 w-4" />
+                  <HiArrowRightOnRectangle className="ml-px h-4 w-4" />
                   Logout
                 </button>
               </div>
