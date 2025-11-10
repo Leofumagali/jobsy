@@ -14,6 +14,12 @@ The project follows good development practices such as schema validation with Zo
 The project is deployed on Vercel and available online at:
 https://jobsy-psi-six.vercel.app/
 
+Admin account:
+
+| E-mail          | Password |
+| --------------- | -------- |
+| admin@gmail.com | admin123 |
+
 ---
 
 ### Tech Stack
